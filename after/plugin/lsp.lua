@@ -4,10 +4,6 @@ vim.api.nvim_create_autocmd('LspAttach', {
   callback = function(event)
     local client = vim.lsp.get_client_by_id(event.data.client_id)
     
-    if client:supports_method('textDocument/documentColor') then
-      vim.lsp.document_color.enable(false, event.buf)
-    end
-    
     local opts = { buffer = event.buf }
     vim.keymap.set('n', 'K', vim.lsp.buf.hover, opts)
     vim.keymap.set('n', 'gd', vim.lsp.buf.definition, opts)
