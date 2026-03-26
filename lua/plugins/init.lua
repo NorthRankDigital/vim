@@ -6,7 +6,7 @@ return {
     dependencies = { 'nvim-lua/plenary.nvim' },
     keys = {
       { '<leader>pf', function() require('telescope.builtin').find_files() end },
-      { '<C-p>', function() require('telescope.builtin').git_files() end },
+      { '<C-p>',      function() require('telescope.builtin').git_files() end },
       { '<leader>ps', function()
         require('telescope.builtin').grep_string({ search = vim.fn.input("Grep > ") })
       end },
@@ -15,12 +15,14 @@ return {
 
   -- Color scheme
   {
-    'folke/tokyonight.nvim',
+    'ellisonleao/gruvbox.nvim',
     lazy = false,
     priority = 1000,
     config = function()
-      require("tokyonight").setup()
-      vim.cmd.colorscheme("tokyonight")
+      require("gruvbox").setup({
+        contrast = "dark", -- "hard", "soft", or "" (medium)
+      })
+      vim.cmd.colorscheme("gruvbox")
     end,
   },
 
