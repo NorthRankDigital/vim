@@ -17,3 +17,9 @@ require("lazy").setup("plugins", {
   change_detection = { notify = false },
   checker = { enabled = false },
 })
+
+-- Fix the specific group you found in :Inspect
+vim.api.nvim_set_hl(0, 'javaScriptCommentTodo', { fg = '#00FFFF', bg = 'NONE', bold = true })
+
+-- Also fix the standard 'Todo' group just in case
+vim.api.nvim_set_hl(0, 'Todo', { fg = '#00FFFF', bg = 'NONE', bold = true })

@@ -34,6 +34,9 @@ return {
       vim.g.loaded_netrw = 1
       vim.g.loaded_netrwPlugin = 1
       require("nvim-tree").setup({
+        notify = {
+          threshold = vim.log.levels.ERROR,
+        },
         sort = { sorter = "case_sensitive" },
         view = { width = 30, relativenumber = true },
         renderer = { group_empty = false },
