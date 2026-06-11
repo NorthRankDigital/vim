@@ -18,8 +18,5 @@ require("lazy").setup("plugins", {
   checker = { enabled = false },
 })
 
--- Fix the specific group you found in :Inspect
-vim.api.nvim_set_hl(0, 'javaScriptCommentTodo', { fg = '#00FFFF', bg = 'NONE', bold = true })
-
--- Also fix the standard 'Todo' group just in case
+-- Make TODO/FIXME comments stand out (treesitter highlights these via @comment.todo)
 vim.api.nvim_set_hl(0, 'Todo', { fg = '#00FFFF', bg = 'NONE', bold = true })

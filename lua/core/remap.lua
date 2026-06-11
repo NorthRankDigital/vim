@@ -39,8 +39,16 @@ vim.keymap.set("i", "<C-c>", "<Esc>")
 -- Disable Ex mode (Q is easy to hit by accident and nobody wants it)
 vim.keymap.set("n", "Q", "<nop>")
 
--- Format current file using LSP
-vim.keymap.set("n", "<leader>f", vim.lsp.buf.format)
+-- Format current file using LSP.
+-- Filter out eslint so it doesn't fight the real formatter (astro/prettier, ts_ls, etc.)
+-- over the same buffer, which corrupts Astro templates.
+vim.keymap.set("n", "<leader>f", function()
+  vim.lsp.buf.format({
+    filter = function(client)
+      return client.name ~= "eslint"
+    end,
+  })
+end)
 
 -- Navigate quickfix list (next/prev) and center cursor
 vim.keymap.set("n", "<C-k>", "<cmd>cnext<CR>zz")

@@ -49,16 +49,18 @@ return {
   -- Treesitter
   {
     'nvim-treesitter/nvim-treesitter',
+    branch = 'master',
     build = ':TSUpdate',
-    config = function()
-      require('nvim-treesitter').setup({
-        ensure_installed = {
-          "javascript", "typescript", "c", "lua", "vim", "vimdoc", "query",
-          "markdown", "markdown_inline", "astro", "python", "php", "json",
-        },
-        auto_install = true,
-      })
-    end,
+    main = 'nvim-treesitter.configs',
+    opts = {
+      ensure_installed = {
+        "javascript", "typescript", "tsx", "c", "lua", "vim", "vimdoc", "query",
+        "markdown", "markdown_inline", "astro", "css", "html", "python", "php", "json",
+      },
+      auto_install = true,
+      highlight = { enable = true },
+      indent = { enable = true },
+    },
   },
 
   -- Undotree
