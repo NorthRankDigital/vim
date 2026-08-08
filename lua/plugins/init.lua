@@ -103,6 +103,7 @@ return {
           'marksman',
         },
         automatic_installation = true,
+        automatic_enable = { exclude = { 'astro' } },
       })
     end,
   },
@@ -128,6 +129,23 @@ return {
           vim.keymap.set({ 'n', 'x' }, '<F3>', function()
             vim.lsp.buf.format({ async = true })
           end, opts)
+        end,
+      })
+
+      vim.lsp.config('astro', {
+        before_init = function(_, config)
+          local dir = config.root_dir
+          while dir do
+            local tsdk = vim.fs.joinpath(dir, 'node_modules', 'typescript', 'lib')
+            if vim.uv.fs_stat(vim.fs.joinpath(tsdk, 'tsserverlibrary.js')) then
+              config.init_options = config.init_options or {}
+              config.init_options.typescript = { tsdk = tsdk }
+              return
+            end
+            local parent = vim.fs.dirname(dir)
+            if parent == dir then return end -- hit filesystem root
+            dir = parent
+          end
         end,
       })
 
