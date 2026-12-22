@@ -19,6 +19,13 @@ vim.opt.backup = false
 vim.opt.undodir = vim.fn.stdpath("data") .. "/undodir"
 vim.opt.undofile = true
 
+-- Never persist undo history for .env files (it would keep secrets on disk)
+vim.api.nvim_create_autocmd({ "BufReadPre", "BufNewFile" }, {
+  group = vim.api.nvim_create_augroup("NoUndoFileForEnv", { clear = true }),
+  pattern = "*.env",
+  callback = function() vim.opt_local.undofile = false end,
+})
+
 vim.opt.hlsearch = false
 vim.opt.incsearch = true
 
